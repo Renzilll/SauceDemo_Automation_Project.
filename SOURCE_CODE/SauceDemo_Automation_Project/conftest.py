@@ -19,7 +19,7 @@ from utilities.helpers import safe_filename, timestamp
 SCREENSHOT_DIR = os.path.join(os.path.dirname(__file__), "screenshots")
 
 
-# ---------------------------------------------------------------- options
+#  options
 def pytest_addoption(parser):
     parser.addoption("--browser", action="store", default=config.BROWSER,
                      help="chrome (default) or firefox")
@@ -31,7 +31,7 @@ def pytest_addoption(parser):
                      help="demo mode: pause N seconds after each click/typing, e.g. --slow 2")
 
 
-# ---------------------------------------------------------------- driver
+# driver
 def _build_driver(name: str, headless: bool):
     name = name.lower()
     if name == "chrome":
@@ -72,7 +72,7 @@ def driver(request):
     browser.quit()
 
 
-# ---------------------------------------------------------------- page fixtures
+#  page fixtures
 @pytest.fixture
 def login_page(driver):
     return LoginPage(driver).open()
@@ -119,7 +119,7 @@ def complete_page(overview_page, driver):
     return CompletePage(driver).wait_until_loaded()
 
 
-# ---------------------------------------------------------------- screenshot on failure
+# screenshot on failure
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     """Capture a screenshot for failed tests (and for xfail 'observation' tests so the

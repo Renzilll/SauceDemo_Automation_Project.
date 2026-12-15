@@ -39,7 +39,7 @@ pytest.ini              markers, default options (HTML + JUnit report)
 ```
 
 ## 4. Notes
-* `pytest.ini` has `--slow 3` (3-second demo pause after each click/typing, so VS Code Testing-panel runs are easy to watch). For fast runs use `pytest --slow 0` or change it in `pytest.ini`.
+* `pytest.ini` has `--slow 3` (3-second demo pause after each click/typing, so VS Code Testing-panel runs are easy to watch). For fast runs remove `--human` and set `--slow 0` in `pytest.ini` (`--slow 0` alone keeps the 3 s pause while `--human` is on).
 * Only explicit waits (`WebDriverWait`) are used — no `time.sleep()` and no implicit wait.
 * `test_special_users.py` tests are `xfail(strict=False)` observations: XFAIL = the quirky account misbehaved (record it as an observation, not automatically as a defect); XPASS = it behaved normally.
 * A failing test is not automatically an application bug — check the screenshot first to decide between an app defect and a script/locator problem.

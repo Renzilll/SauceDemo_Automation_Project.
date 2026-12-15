@@ -20,7 +20,7 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, config.TIMEOUT)
 
-    # ---- navigation -------------------------------------------------
+    # navigation 
     def open(self, path=None):
         self.driver.get(config.BASE_URL + (self.PATH if path is None else path))
         return self
@@ -45,7 +45,7 @@ class BasePage:
         if config.SLOW_MO:
             ActionChains(self.driver).pause(config.SLOW_MO).perform()
 
-    # ---- element helpers (all use WebDriverWait) --------------------
+    #  element helpers (all use WebDriverWait) 
     def find_visible(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator))
 
@@ -71,9 +71,6 @@ class BasePage:
         element = self.find_visible(locator)
         element.clear()
         if text and config.HUMAN_TYPING:
-            # demo mode: one key at a time with a short random gap, like a person typing
-            # send_keys() per letter does not re-click the field. Repeated clicks can act
-            # as a double-click, which selects the text so the next letter replaces it.
             for char in text:
                 element.send_keys(char)
                 ActionChains(self.driver).pause(random.uniform(0.08, 0.25)).perform()

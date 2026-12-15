@@ -29,7 +29,7 @@ class InventoryPage(BasePage):
                 f"//div[@class='inventory_item'][.//div[contains(@class,'inventory_item_name')]"
                 f"[normalize-space()='{name}']]//button")
 
-    # ---- state ------------------------------------------------------
+    # state 
     def wait_until_loaded(self):
         self.wait_for_url("inventory.html")
         self.find_visible(self.TITLE)
@@ -63,7 +63,7 @@ class InventoryPage(BasePage):
     def button_text(self, name):
         return self.find_visible(self._button_xpath(name)).text
 
-    # ---- actions ----------------------------------------------------
+    # actions 
     def add_to_cart(self, name):
         self.click(self._button_xpath(name))
         self.wait.until(lambda d: self.button_text(name).lower() == "remove")

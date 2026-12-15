@@ -1,19 +1,19 @@
 """Central configuration and shared test data for the SauceDemo framework."""
 
 BASE_URL = "https://www.saucedemo.com/"
-BROWSER = "chrome"          # overridden by --browser
-TIMEOUT = 10                # seconds for every explicit wait
-HUMAN_TYPING = False        # type one character at a time (set with --human)
-SLOW_MO = 0                 # demo pause (seconds) after each click/typing; set with --slow 2
+BROWSER = "chrome"          
+TIMEOUT = 10               
+HUMAN_TYPING = False        
+SLOW_MO = 0                 
 
 USERNAME = "standard_user"
 PASSWORD = "secret_sauce"
 SPECIAL_USERS = ["problem_user", "performance_glitch_user", "error_user", "visual_user"]
 LOCKED_USER = "locked_out_user"
 
-TAX_RATE = "0.08"           # 8% tax used by SauceDemo (string -> Decimal)
+TAX_RATE = "0.08"          
 
-# Relative paths
+
 LOGIN_PATH = ""
 INVENTORY_PATH = "inventory.html"
 CART_PATH = "cart.html"
@@ -21,7 +21,7 @@ CHECKOUT_ONE_PATH = "checkout-step-one.html"
 CHECKOUT_TWO_PATH = "checkout-step-two.html"
 CHECKOUT_COMPLETE_PATH = "checkout-complete.html"
 
-# Catalogue (name, price) in default A-Z order
+                                    # (name, price) in default A-Z order
 PRODUCTS = [
     ("Sauce Labs Backpack", 29.99),
     ("Sauce Labs Bike Light", 9.99),
